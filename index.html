@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>+VIBE — NO NORMAL</title>
+<meta name="description" content="+VIBE — независимый streetwear-бренд. NO NORMAL. DROP 001.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acid:#c8ff00;
+  --bg:#060606;
+  --white:#f2f2f2;
+  --gray:#8a8a8a;
+  --line:rgba(242,242,242,.14);
+  --font-black:'Archivo Black','Arial Black',Impact,sans-serif;
+  --font-mono:'JetBrains Mono','Courier New',monospace;
+  --glitch:0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{overflow-x:hidden;background:var(--bg)}
+body{
+  color:var(--white);
+  font-family:var(--font-mono);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+::selection{background:var(--acid);color:#000}
+
+/* ─── overlays ─── */
+.grain{
+  position:fixed;inset:-100%;z-index:2000;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift .4s steps(4) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}
+  50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(0,0)}
+}
+body::after{ /* scanlines */
+  content:"";position:fixed;inset:0;z-index:1999;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.022) 3px 4px);
+}
+
+/* ─── custom cursor ─── */
+.cursor{
+  position:fixed;top:0;left:0;z-index:3000;pointer-events:none;
+  width:14px;height:14px;border:2px solid var(--acid);border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  display:none;
+}
+.cursor.hovered{width:44px;height:44px;background:rgba(200,255,0,.12)}
+@media (pointer:fine){ .cursor{display:block} }
+
+/* ═══════════ INTRO ═══════════ */
+.intro-spacer{height:450vh;position:relative}
+.intro-stage{
+  position:fixed;inset:0;height:100vh;height:100dvh;z-index:100;
+  overflow:hidden;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.intro-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(rgba(242,242,242,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(242,242,242,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 90%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 90%);
+}
+.intro-hud{
+  position:absolute;top:0;left:0;right:0;z-index:5;
+  display:flex;justify-content:space-between;gap:8px;
+  padding:14px 18px;font-size:10px;letter-spacing:.12em;color:var(--gray);
+  border-bottom:1px solid var(--line);
+}
+.hud-right{text-align:right}
+.hud-cell:nth-child(2){color:var(--acid)}
+
+.intro-words{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:center;line-height:.92;
+  will-change:transform;
+}
+#w2,#w3{opacity:0}
+.word{
+  font-family:var(--font-black);
+  font-size:clamp(3.4rem,17vw,12.5rem);
+  font-weight:900;letter-spacing:-.02em;
+  overflow:visible;white-space:nowrap;
+}
+.word span{
+  position:relative;display:inline-block;
+  will-change:transform,opacity,filter;
+}
+/* RGB-смещение, масштабированное CSS-переменной --glitch (0..1) */
+.word span{
+  text-shadow:
+    calc(var(--glitch)*8px) 0 rgba(255,0,90,.85),
+    calc(var(--glitch)*-8px) 0 rgba(0,240,255,.85);
+}
+/* слои-разрывы */
+.word span::before,.word span::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  opacity:var(--glitch);pointer-events:none;
+}
+.word span::before{
+  color:var(--acid);
+  transform:translate(calc(var(--glitch)*-12px),calc(var(--glitch)*-4px));
+  clip-path:polygon(0 8%,100% 8%,100% 30%,0 30%);
+  animation:slice1 .28s steps(3) infinite;
+}
+.word span::after{
+  color:#ff005a;
+  transform:translate(calc(var(--glitch)*10px),calc(var(--glitch)*5px));
+  clip-path:polygon(0 62%,100% 62%,100% 88%,0 88%);
+  animation:slice2 .22s steps(3) infinite;
+}
+@keyframes slice1{
+  0%{clip-path:polygon(0 4%,100% 4%,100% 24%,0 24%)}
+  33%{clip-path:polygon(0 40%,100% 40%,100% 52%,0 52%)}
+  66%{clip-path:polygon(0 70%,100% 70%,100% 84%,0 84%)}
+  100%{clip-path:polygon(0 10%,100% 10%,100% 30%,0 30%)}
+}
+@keyframes slice2{
+  0%{clip-path:polygon(0 58%,100% 58%,100% 74%,0 74%)}
+  50%{clip-path:polygon(0 20%,100% 20%,100% 34%,0 34%)}
+  100%{clip-path:polygon(0 86%,100% 86%,100% 96%,0 96%)}
+}
+
+.intro-final{
+  position:absolute;inset:0;z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  opacity:0;pointer-events:none;text-align:center;padding:0 16px;
+}
+.final-title{
+  font-family:var(--font-black);
+  font-size:clamp(2.6rem,11vw,8.5rem);
+  color:var(--acid);line-height:.95;letter-spacing:-.02em;position:relative;
+}
+.final-sub{font-size:clamp(.7rem,2vw,1rem);letter-spacing:.5em;color:var(--white)}
+.final-sub2{font-size:clamp(.8rem,2.4vw,1.15rem);letter-spacing:.2em;color:var(--gray)}
+.final-sub2 b{color:var(--white)}
+
+.intro-flash{
+  position:absolute;inset:0;z-index:6;background:var(--acid);
+  opacity:0;pointer-events:none;mix-blend-mode:screen;
+}
+.intro-stage.burst .intro-flash{animation:flash .6s steps(2) both}
+@keyframes flash{0%{opacity:0}15%{opacity:.9}30%{opacity:0}45%{opacity:.7}60%{opacity:0}100%{opacity:0}}
+.intro-stage.burst .word span{animation:burstShake .6s steps(8) both}
+@keyframes burstShake{
+  0%{transform:translate(0,0) skewX(0)}
+  20%{transform:translate(-14px,6px) skewX(-8deg)}
+  40%{transform:translate(12px,-8px) skewX(6deg)}
+  60%{transform:translate(-10px,-4px) skewX(-12deg)}
+  80%{transform:translate(8px,8px) skewX(4deg)}
+  100%{transform:translate(0,0) skewX(0)}
+}
+
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.4em;color:var(--gray);
+}
+.scroll-hint i{font-style:normal;color:var(--acid);animation:hintBob 1.2s ease-in-out infinite}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.intro-stage.done{z-index:1100;animation:stageOut .55s ease forwards}
+@keyframes stageOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+.intro-spacer.collapsed{height:0!important}
+
+/* ═══════════ SHOP ═══════════ */
+.shop{position:relative;z-index:1;background:var(--bg)}
+
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;
+  border-bottom:1px solid var(--line);
+  background:rgba(6,6,6,.78);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transform:translateY(-110%);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1);
+}
+body.intro-done .site-header{transform:translateY(0)}
+.logo{
+  font-family:var(--font-black);font-size:1.35rem;letter-spacing:-.02em;
+  color:var(--acid);
+}
+.nav{display:flex;gap:26px;font-size:.72rem;letter-spacing:.18em}
+.nav a{position:relative;padding:4px 0;color:var(--white)}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--acid);transition:width .25s;
+}
+.nav a:hover::after{width:100%}
+.cart-btn{
+  font-size:.72rem;letter-spacing:.14em;
+  border:1px solid var(--line);padding:9px 14px;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.cart-btn:hover{background:var(--acid);color:#000;border-color:var(--acid)}
+.cart-count{
+  display:inline-block;min-width:20px;text-align:center;
+  background:var(--acid);color:#000;font-weight:700;padding:1px 5px;margin-left:6px;
+}
+.cart-btn:hover .cart-count{background:#000;color:var(--acid)}
+
+/* hero */
+.hero{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:110px 22px 0;position:relative;overflow:hidden;
+}
+.hero-top{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero-tag{
+  font-size:.62rem;letter-spacing:.22em;color:var(--gray);
+  border:1px solid var(--line);padding:6px 12px;
+}
+.hero-tag.acid{color:var(--acid);border-color:var(--acid)}
+.hero-title{
+  font-family:var(--font-black);
+  font-size:clamp(4rem,19vw,15rem);
+  line-height:.85;letter-spacing:-.03em;
+}
+.hero-title .line{display:block}
+.hero-title .outline{
+  color:transparent;
+  -webkit-text-stroke:2px var(--acid);
+  text-stroke:2px var(--acid);
+  transform:translateX(clamp(1rem,10vw,9rem));
+}
+.hero-sub{margin-top:26px;font-size:clamp(.78rem,1.6vw,.95rem);line-height:1.7;color:var(--gray);max-width:560px}
+.hero-cta{
+  display:inline-block;align-self:flex-start;margin-top:30px;
+  font-size:.78rem;letter-spacing:.2em;font-weight:700;
+  background:var(--acid);color:#000;padding:16px 26px;
+  position:relative;transition:transform .15s;
+}
+.hero-cta:hover{transform:translate(-3px,-3px)}
+.hero-cta::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  border:1px solid var(--acid);
+  transition:transform .15s;
+}
+.hero-cta:hover::after{transform:translate(6px,6px)}
+
+.hero-marquee{
+  position:absolute;bottom:0;left:0;right:0;
+  border-top:1px solid var(--line);
+  overflow:hidden;padding:12px 0;
+  font-size:.7rem;letter-spacing:.3em;color:var(--gray);
+}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite;white-space:nowrap}
+.marquee-track span{padding-right:8px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* catalog */
+.catalog{padding:90px 22px 60px;border-top:1px solid var(--line)}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  margin-bottom:38px;
+}
+.section-title{font-family:var(--font-black);font-size:clamp(1.6rem,4.5vw,3rem)}
+.section-title em{font-style:normal;color:var(--acid);font-size:.5em;vertical-align:super}
+.section-note{font-size:.62rem;letter-spacing:.2em;color:var(--gray)}
+
+.product-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.card{
+  position:relative;border:1px solid var(--line);
+  background:#0a0a0a;overflow:hidden;
+  transition:border-color .25s;
+  cursor:pointer;
+}
+.card:nth-child(4n+2){transform:translateY(28px)}
+.card:nth-child(4n+4){transform:translateY(14px)}
+.card:hover{border-color:var(--acid)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:4/5}
+.card-media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1),filter .3s;
+  filter:saturate(.9);
+}
+.card:hover .card-media img{transform:scale(1.06);filter:saturate(1.2)}
+.card-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(6,6,6,.85));
+  opacity:.7;pointer-events:none;
+}
+.card-badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  font-size:.58rem;letter-spacing:.16em;
+  background:var(--acid);color:#000;padding:4px 8px;font-weight:700;
+}
+.card-info{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:8px;
+  padding:12px;
+}
+.card-name{font-family:var(--font-black);font-size:.95rem;line-height:1.15}
+.card-code{font-size:.58rem;color:var(--gray);letter-spacing:.14em;margin-top:3px}
+.card-price{font-size:.85rem;color:var(--acid);white-space:nowrap}
+.card-add{
+  position:absolute;right:10px;top:10px;z-index:2;
+  width:38px;height:38px;font-size:1.1rem;font-weight:700;
+  background:rgba(6,6,6,.7);border:1px solid var(--line);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .25s,transform .25s,background .2s,color .2s;
+}
+.card:hover .card-add{opacity:1;transform:translateY(0)}
+.card-add:hover{background:var(--acid);color:#000;border-color:var(--acid)}
+@media (hover:none){.card-add{opacity:1;transform:none}}
+
+/* about */
+.about{
+  padding:110px 22px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.about-title{
+  font-family:var(--font-black);
+  font-size:clamp(3.4rem,10vw,8rem);line-height:.88;letter-spacing:-.03em;
+  position:sticky;top:110px;
+}
+.about-title .acid{color:var(--acid)}
+.about-text p{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.8;color:#c9c9c9;margin-bottom:22px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stat{border:1px solid var(--line);padding:18px 14px}
+.stat b{display:block;font-family:var(--font-black);font-size:clamp(1.5rem,3.4vw,2.4rem);color:var(--acid)}
+.stat span{font-size:.58rem;letter-spacing:.14em;color:var(--gray)}
+
+/* footer */
+.footer{
+  position:relative;border-top:1px solid var(--line);
+  padding:70px 22px 0;overflow:hidden;
+}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:34px;position:relative;z-index:2}
+.footer-col h3{font-size:.72rem;letter-spacing:.22em;color:var(--gray);margin-bottom:18px}
+.footer-col a{display:block;font-size:.85rem;padding:6px 0;transition:color .2s,transform .2s}
+.footer-col a:hover{color:var(--acid);transform:translateX(6px)}
+.footer-watermark{
+  font-family:var(--font-black);
+  font-size:clamp(6rem,22vw,19rem);
+  color:transparent;-webkit-text-stroke:1px rgba(242,242,242,.12);
+  text-align:center;line-height:.8;margin-top:40px;
+  user-select:none;pointer-events:none;
+}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding:18px 0;margin-top:-10px;
+  font-size:.6rem;letter-spacing:.16em;color:var(--gray);
+  position:relative;z-index:2;
+}
+.acid{color:var(--acid)}
+
+.news-form{display:flex;border:1px solid var(--line)}
+.news-form input{
+  flex:1;background:transparent;border:none;outline:none;color:var(--white);
+  font-family:inherit;font-size:.78rem;letter-spacing:.1em;padding:13px 14px;min-width:0;
+}
+.news-form button{
+  background:var(--acid);color:#000;font-size:1rem;font-weight:700;padding:0 20px;
+  transition:background .2s;
+}
+.news-form button:hover{background:#fff}
+.news-note{font-size:.6rem;color:var(--gray);margin-top:10px;letter-spacing:.08em}
+
+/* ═══════════ MODAL ═══════════ */
+.modal{position:fixed;inset:0;z-index:1200;display:none}
+.modal.open{display:block}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+.modal-panel{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(860px,94vw);max-height:92vh;overflow:auto;
+  background:#0b0b0b;border:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;
+  animation:modalIn .35s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes modalIn{from{opacity:0;transform:translate(-50%,-47%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.modal-close{
+  position:absolute;top:10px;right:10px;z-index:3;
+  width:38px;height:38px;border:1px solid var(--line);background:rgba(6,6,6,.8);
+  transition:background .2s,color .2s;
+}
+.modal-close:hover{background:var(--acid);color:#000}
+.modal-media{background:#080808;border-right:1px solid var(--line)}
+.modal-media img{width:100%;height:100%;object-fit:cover}
+.modal-info{padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.modal-code{font-size:.6rem;letter-spacing:.2em;color:var(--gray)}
+.modal-name{font-family:var(--font-black);font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.05}
+.modal-desc{font-size:.78rem;line-height:1.7;color:#bdbdbd}
+.modal-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.size-btn{
+  min-width:46px;padding:10px 8px;border:1px solid var(--line);
+  font-size:.72rem;letter-spacing:.08em;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.size-btn:hover{border-color:var(--acid)}
+.size-btn.active{background:var(--acid);color:#000;border-color:var(--acid);font-weight:700}
+.modal-price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-price{font-family:var(--font-black);font-size:1.3rem;color:var(--acid)}
+.btn-add{
+  background:var(--acid);color:#000;font-weight:700;font-size:.75rem;letter-spacing:.14em;
+  padding:14px 22px;transition:transform .15s,background .2s;
+}
+.btn-add:hover{background:#fff;transform:translate(-2px,-2px)}
+
+/* ═══════════ CART DRAWER ═══════════ */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.7);
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:1310;
+  width:min(420px,94vw);
+  background:#0a0a0a;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transform:translateX(105%);
+  transition:transform .4s cubic-bezier(.2,.9,.3,1);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px;border-bottom:1px solid var(--line);
+  font-family:var(--font-black);font-size:1.05rem;
+}
+.drawer-close{width:36px;height:36px;border:1px solid var(--line);transition:background .2s,color .2s}
+.drawer-close:hover{background:var(--acid);color:#000}
+.drawer-items{flex:1;overflow-y:auto;padding:10px 18px}
+.drawer-empty{color:var(--gray);font-size:.75rem;text-align:center;padding:50px 0;letter-spacing:.1em}
+.cart-item{
+  display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.cart-item img{width:64px;height:76px;object-fit:cover;border:1px solid var(--line)}
+.ci-name{font-size:.78rem;font-weight:700}
+.ci-meta{font-size:.62rem;color:var(--gray);margin-top:3px;letter-spacing:.08em}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ci-price{font-size:.8rem;color:var(--acid)}
+.ci-remove{font-size:.58rem;color:var(--gray);letter-spacing:.1em;text-decoration:underline}
+.ci-remove:hover{color:#ff4d6d}
+.drawer-foot{border-top:1px solid var(--line);padding:18px}
+.drawer-total{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:14px}
+.drawer-total b{font-family:var(--font-black);font-size:1.15rem;color:var(--acid)}
+.btn-checkout{
+  width:100%;background:var(--acid);color:#000;font-weight:700;
+  font-size:.78rem;letter-spacing:.16em;padding:16px;
+  transition:background .2s,transform .15s;
+}
+.btn-checkout:hover{background:#fff}
+.btn-checkout:disabled{opacity:.35;cursor:not-allowed}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:1500;
+  transform:translate(-50%,150%);
+  background:var(--acid);color:#000;font-weight:700;font-size:.72rem;letter-spacing:.12em;
+  padding:13px 22px;transition:transform .35s cubic-bezier(.2,.9,.3,1);
+  pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width:1024px){
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .card:nth-child(4n+2),.card:nth-child(4n+4){transform:none}
+}
+@media (max-width:820px){
+  .about{grid-template-columns:1fr}
+  .about-title{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-news{grid-column:1/-1}
+  .modal-panel{grid-template-columns:1fr;max-height:88vh}
+  .modal-media{max-height:38vh;overflow:hidden;border-right:none;border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .nav{display:none}
+  .site-header{padding:12px 14px}
+  .hero{padding:90px 14px 0}
+  .catalog,.about,.footer{padding-left:14px;padding-right:14px}
+  .card-name{font-size:.78rem}
+  .hero-title .outline{transform:translateX(clamp(.5rem,4vw,2rem))}
+  .word{font-size:clamp(3rem,19vw,6rem)}
+}
+@media (max-width:400px){
+  .product-grid{grid-template-columns:1fr}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .grain,.marquee-track,.scroll-hint i{animation:none!important}
+  *{scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ INTRO ══════════ -->
+<div class="intro-spacer" id="introSpacer">
+  <section class="intro-stage" id="introStage">
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-hud">
+      <span class="hud-cell">+VIBE_OS v1.0</span>
+      <span class="hud-cell" id="hudProgress">LOADING 000%</span>
+      <span class="hud-cell hud-right">SIGNAL: UNSTABLE</span>
+    </div>
+
+    <div class="intro-words" id="introWords">
+      <div class="word" id="w1"><span data-text="YOU">YOU</span></div>
+      <div class="word" id="w2"><span data-text="ARE">ARE</span></div>
+      <div class="word" id="w3"><span data-text="READY?">READY?</span></div>
+    </div>
+
+    <div class="intro-final" id="introFinal">
+      <h2 class="final-title" data-text="NO NORMAL">NO NORMAL</h2>
+      <p class="final-sub">SIGNAL OVERRIDE /</p>
+      <p class="final-sub2">WELCOME TO <b>+VIBE</b></p>
+    </div>
+
+    <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
+    <div class="scroll-hint" id="scrollHint"><span>SCROLL</span><i>▼</i></div>
+  </section>
+</div>
+
+<!-- ══════════ SHOP ══════════ -->
+<div class="shop" id="shop">
+
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#shop" data-cursor>+VIBE</a>
+    <nav class="nav">
+      <a href="#shop-section" data-cursor>SHOP</a>
+      <a href="#about" data-cursor>ABOUT</a>
+      <a href="#contact" data-cursor>CONTACT</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" data-cursor>
+      CART <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="hero-tag">НЕЗАВИСИМЫЙ БРЕНД</span>
+      <span class="hero-tag acid">EST. 2024</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line">DROP</span>
+      <span class="line outline">001</span>
+    </h1>
+    <p class="hero-sub">Одежда для тех, кого не устраивает «нормально». <br>Лимитированный тираж. Без переизданий.</p>
+    <a class="hero-cta" href="#shop-section" data-cursor>СМОТРЕТЬ КАТАЛОГ ↓</a>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>+VIBE ✦ NO NORMAL ✦ DROP 001 ✦ SIGNAL OVERRIDE ✦ +VIBE ✦ NO NORMAL ✦ DROP 001 ✦ SIGNAL OVERRIDE ✦&nbsp;</span>
+        <span>+VIBE ✦ NO NORMAL ✦ DROP 001 ✦ SIGNAL OVERRIDE ✦ +VIBE ✦ NO NORMAL ✦ DROP 001 ✦ SIGNAL OVERRIDE ✦&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="shop-section">
+    <div class="section-head">
+      <h2 class="section-title">КАТАЛОГ <em>/ 8 ITEMS</em></h2>
+      <span class="section-note">ЦЕНЫ В РУБЛЯХ / ДОСТАВКА ПО МИРУ</span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="about-title">NO<br>NORMAL<span class="acid">.</span></h2>
+    <div class="about-text">
+      <p>+VIBE — это не одежда. Это частота, на которой работают те, кто устал от шаблонов. Мы не шьём «на каждый день» — мы шьём на тот день, когда ты решил быть собой.</p>
+      <p>Каждый дроп — лимитированный тираж. Когда партия заканчивается, модель уходит в архив навсегда. Никаких переизданий, никакого компромисса.</p>
+      <div class="about-stats">
+        <div class="stat"><b>001</b><span>НОМЕР ДРОПА</span></div>
+        <div class="stat"><b>300</b><span>ЕДИНИЦ В ТИРАЖЕ</span></div>
+        <div class="stat"><b>0</b><span>ШАБЛОНОВ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>КОНТАКТ</h3>
+        <a href="mailto:signal@plusvibe.ru" data-cursor>signal@plusvibe.ru</a>
+        <a href="#" data-cursor>Telegram — @plusvibe</a>
+        <a href="#" data-cursor>Instagram — @plusvibe.wear</a>
+      </div>
+      <div class="footer-col">
+        <h3>ИНФО</h3>
+        <a href="#" data-cursor>Доставка и возврат</a>
+        <a href="#" data-cursor>Размерная сетка</a>
+        <a href="#" data-cursor>Уход за вещами</a>
+      </div>
+      <div class="footer-col footer-news">
+        <h3>ПОДПИШИСЬ НА СИГНАЛ</h3>
+        <form class="news-form" id="newsForm">
+          <input type="email" placeholder="ТВОЙ EMAIL" required aria-label="Email">
+          <button type="submit" data-cursor>→</button>
+        </form>
+        <p class="news-note">Первым узнаешь о DROP 002. Без спама.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 +VIBE. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span>
+      <span class="acid">NO NORMAL — NO COMPROMISE</span>
+    </div>
+    <div class="footer-watermark" aria-hidden="true">+VIBE</div>
+  </footer>
+</div>
+
+<!-- ══════════ MODAL / CART / UI ══════════ -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close-modal data-cursor>✕</button>
+    <div class="modal-media"><img id="mImg" src="" alt=""></div>
+    <div class="modal-info">
+      <span class="modal-code" id="mCode"></span>
+      <h3 class="modal-name" id="mName"></h3>
+      <p class="modal-desc" id="mDesc"></p>
+      <div class="modal-sizes" id="mSizes"></div>
+      <div class="modal-price-row">
+        <span class="modal-price" id="mPrice"></span>
+        <button class="btn-add" id="mAdd" data-cursor>ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>КОРЗИНА <span class="acid" id="drawerCount">(0)</span></h3>
+    <button class="drawer-close" id="drawerClose" data-cursor>✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>ИТОГО</span><b id="drawerTotal">0 ₽</b></div>
+    <button class="btn-checkout" id="checkoutBtn" data-cursor>ОФОРМИТЬ ЗАКАЗ</button>
+  </div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="toast" id="toast"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   +VIBE — NO NORMAL
+   Движок интро: прогресс прокрутки → состояния
+   ARE → YOU → READY? → GLITCH → [LOCK] → SHOP
+   ═══════════════════════════════════════════════ */
+'use strict';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const fmt = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+
+/* ─────────── viewport (iOS Safari) ─────────── */
+let vh = window.innerHeight;
+function updateVH() {
+  vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+}
+updateVH();
+window.addEventListener('resize', updateVH);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', updateVH);
+
+/* ─────────── intro engine ─────────── */
+const introSpacer = $('#introSpacer');
+const introStage  = $('#introStage');
+const introWords  = $('#introWords');
+const w1 = $('#w1'), w2 = $('#w2'), w3 = $('#w3');
+const introFinal  = $('#introFinal');
+const scrollHint  = $('#scrollHint');
+const hudProgress = $('#hudProgress');
+
+const intro = { locked: false, locking: false, lockTimer: null };
+
+function progress() {
+  const max = introSpacer.offsetHeight - vh;
+  if (max <= 0) return 1;
+  return clamp(window.scrollY / max, 0, 1);
+}
+
+function setWord(el, lp) {
+  // lp: 0..1 — собственная фаза появления слова
+  if (lp <= 0) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(58vh) scale(1.35)';
+    el.style.filter = 'blur(18px)';
+    return;
+  }
+  const e = smooth(lp);
+  el.style.opacity = String(e);
+  el.style.transform = 'translateY(' + ((1 - e) * 58) + 'vh) scale(' + (1.35 - 0.35 * e) + ')';
+  el.style.filter = 'blur(' + ((1 - e) * 18) + 'px)';
+}
+
+function renderIntro(p) {
+  // ARE — всегда на месте (с лёгким дрейфом вверх по мере прокрутки)
+  w1.style.transform = 'translateY(' + (-p * 6) + 'vh)';
+  w1.style.opacity = '1';
+
+  // YOU — фаза 0.16 → 0.30
+  setWord(w2, (p - 0.16) / 0.14);
+  // READY? — фаза 0.40 → 0.55
+  setWord(w3, (p - 0.40) / 0.15);
+
+  // GLITCH — фаза 0.60 → 0.86, интенсивность растёт
+  const g = clamp((p - 0.60) / 0.24, 0, 1);
+  introStage.style.setProperty('--glitch', g.toFixed(3));
+
+  // тряска блока слов на пике глитча
+  if (g > 0.02 && g < 1) {
+    const j = g * 9;
+    introWords.style.transform =
+      'translate(' + (Math.random() - 0.5) * j + 'px,' + (Math.random() - 0.5) * j + 'px)';
+  } else {
+    introWords.style.transform = 'translate(0,0)';
+  }
+
+  // финальный блок NO NORMAL — фаза 0.76 → 0.90
+  const fp = smooth((p - 0.76) / 0.13);
+  introFinal.style.opacity = String(fp);
+  introFinal.style.transform = 'scale(' + (0.9 + 0.1 * fp) + ')';
+  introWords.style.opacity = String(1 - fp * 0.6);
+
+  // HUD и подсказка
+  hudProgress.textContent = 'LOADING ' + String(Math.round(p * 100)).padStart(3, '0') + '%';
+  scrollHint.style.opacity = String(clamp(1 - p * 9, 0, 1));
+
+  // точка невозврата
+  if (p >= 0.9 && !intro.locking && !intro.locked) startLock();
+  else if (intro.locking && p < 0.84) cancelLock();
+}
+
+function startLock() {
+  intro.locking = true;
+  introStage.classList.add('burst');
+  intro.lockTimer = setTimeout(finishLock, 640);
+}
+function cancelLock() {
+  clearTimeout(intro.lockTimer);
+  intro.locking = false;
+  introStage.classList.remove('burst');
+}
+function finishLock() {
+  if (intro.locked) return;
+  intro.locked = true;
+  intro.locking = false;
+
+  const removed = introSpacer.offsetHeight;      // запоминаем до схлопывания
+  introSpacer.classList.add('collapsed');
+  introSpacer.style.height = '0px';
+  introStage.classList.add('done');              // fixed-оверлей, закрывает скачок
+  document.body.classList.add('intro-done');     // показываем шапку
+
+  window.scrollTo(0, Math.max(0, window.scrollY - removed));
+
+  setTimeout(() => { introStage.style.display = 'none'; }, 650);
+}
+
+/* scroll → rAF */
+let ticking = false;
+function onScroll() {
+  if (intro.locked) return;
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(() => { renderIntro(progress()); ticking = false; });
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('load', () => renderIntro(progress()));
+renderIntro(progress());
+
+/* ═══════════════ КАТАЛОГ ═══════════════ */
+const PRODUCTS = [
+  { id: 1, name: 'HOODIE «NO SIGNAL»',   code: 'HOODIE / 001', price: 8900,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNjAgMTgwIEwyMjUgMTI1IFEyNTAgMTEyIDI3NSAxMjUgTDM0MCAxODAgTDM5MCAyNTAgTDM1MCAyNzggTDMyNSAyNDggTDMyNSA0NTUgUTI1MCA0ODAgMTc1IDQ1NSBMMTc1IDI0OCBMMTUwIDI3OCBMMTEwIDI1MCBaIi8+PHBhdGggZD0iTTIyNSAxMjUgUTI1MCAxODUgMjc1IDEyNSBRMjg1IDE4NSAyNTAgMjEwIFEyMTUgMTg1IDIyNSAxMjVaIiBmaWxsPSIjMDkwYjA4Ii8+PHBhdGggZD0iTTIwNSAzMzAgUTI1MCAzNTAgMjk1IDMzMCBMMjk1IDM5MCBRMjUwIDQxMCAyMDUgMzkwWiIgZmlsbD0iIzE1MWEwYSIvPjxwYXRoIGQ9Ik0yMjUgMjUwIEwyNzUgMjUwIiBzdHJva2U9IiNjOGZmMDAiIHN0cm9rZS13aWR0aD0iNiIvPjwvZz48dGV4dCB4PSIyNCIgeT0iNDIiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGxldHRlci1zcGFjaW5nPSIzIj4rVklCRSAvIERST1AgMDAxPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNDIiIGZpbGw9IiM3NzciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiPjAxIC8gMDg8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjU3MCIgZmlsbD0iI2YyZjJmMiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iMSI+SE9PRElFPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNTcwIiBmaWxsPSIjYzhmZjAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0iZW5kIj5OTyBOT1JNQUw8L3RleHQ+PC9zdmc+', badge: 'HOT', desc: 'Оверсайз-худи плотностью 400 г/м². Тяжёлый футер, обработанный энзимной стиркой. Капюшон на двойной подкладке, кислотная строчка. Тираж: 300 шт.' },
+  { id: 2, name: 'CARGO «STATIC»',        code: 'CARGO / 002',  price: 10400, img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xODAgMTI1IEwzMjAgMTI1IEwzMzUgNDU1IEwyNjUgNDU1IEwyNTAgMjcwIEwyMzUgNDU1IEwxNjUgNDU1IFoiLz48cGF0aCBkPSJNMTc1IDI0MCBMMjM1IDI0MCBMMjMwIDMxNSBMMTcwIDMxNSBaIiBmaWxsPSIjMTUxYTBhIi8+PHBhdGggZD0iTTI2NSAyNDAgTDMzMCAyNDAgTDMzNSAzMTUgTDI3NSAzMTUgWiIgZmlsbD0iIzE1MWEwYSIvPjxwYXRoIGQ9Ik0xODAgMTI1IEwzMjAgMTI1IEwzMjAgMTY1IEwxODAgMTY1WiIgZmlsbD0iI2M4ZmYwMCIvPjxwYXRoIGQ9Ik0yNTAgMTY1IEwyNTAgMjcwIiBzdHJva2U9IiNjOGZmMDAiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48dGV4dCB4PSIyNCIgeT0iNDIiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGxldHRlci1zcGFjaW5nPSIzIj4rVklCRSAvIERST1AgMDAxPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNDIiIGZpbGw9IiM3NzciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiPjAyIC8gMDg8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjU3MCIgZmlsbD0iI2YyZjJmMiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iMSI+Q0FSR088L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI1NzAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiPk5PIE5PUk1BTDwvdGV4dD48L3N2Zz4=', badge: '',    desc: 'Карго с восемью карманами и усиленными швами. Ткань — плотная хлопковая рип-стоп. Регулируемый низ, ширинка на молнии YKK. Тираж: 300 шт.' },
+  { id: 3, name: 'TEE «SYSTEM ERROR»',    code: 'TEE / 003',    price: 4200,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNzUgMTQ1IEwyMjAgMTE1IFEyNTAgMTQ1IDI4MCAxMTUgTDMyNSAxNDUgTDM4NSAyMDUgTDM0NSAyNTAgTDMxNSAyMjAgTDMxNSA0NTUgTDE4NSA0NTUgTDE4NSAyMjAgTDE1NSAyNTAgTDExNSAyMDUgWiIvPjxwYXRoIGQ9Ik0yMjAgMTE1IFEyNTAgMTY1IDI4MCAxMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTIwNSAyODUgTDI5NSAyODUiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHRleHQgeD0iMjUwIiB5PSIzMzAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVJST1I8L3RleHQ+PC9nPjx0ZXh0IHg9IjI0IiB5PSI0MiIgZmlsbD0iI2M4ZmYwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgbGV0dGVyLXNwYWNpbmc9IjMiPitWSUJFIC8gRFJPUCAwMDE8L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI0MiIgZmlsbD0iIzc3NyIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCI+MDMgLyAwODwvdGV4dD48dGV4dCB4PSIyNCIgeT0iNTcwIiBmaWxsPSIjZjJmMmYyIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSIxIj5URUU8L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI1NzAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiPk5PIE5PUk1BTDwvdGV4dD48L3N2Zz4=', badge: '',    desc: 'Футболка оверсайз из плотного 240 г/м² хлопка. Принт шелкографией, не трескается и не выцветает. Воротник с лайкрой. Тираж: 300 шт.' },
+  { id: 4, name: 'PUFFER «OVERDRIVE»',    code: 'PUFFER / 004', price: 17900, img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xODUgMTM1IEwyMjAgMTEwIEwyODAgMTEwIEwzMTUgMTM1IEwzNTAgMTgwIEwzMjUgMjI1IEwzMTAgMjA1IEwzMjAgNDU1IEwxODAgNDU1IEwxOTAgMjA1IEwxNzUgMjI1IEwxNTAgMTgwWiIvPjxwYXRoIGQ9Ik0xOTAgMjA1IFEyNTAgMjMwIDMxMCAyMDUgTTE4NSAyNzAgUTI1MCAyOTUgMzE1IDI3MCBNMTgyIDM0MCBRMjUwIDM2NSAzMTggMzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGZmMDAiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik0yMjAgMTEwIFEyNTAgMTcwIDI4MCAxMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGEwYSIgc3Ryb2tlLXdpZHRoPSIxNCIvPjxwYXRoIGQ9Ik0yNTAgMTY1IEwyNTAgNDU1IiBzdHJva2U9IiNjOGZmMDAiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz48dGV4dCB4PSIyNCIgeT0iNDIiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGxldHRlci1zcGFjaW5nPSIzIj4rVklCRSAvIERST1AgMDAxPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNDIiIGZpbGw9IiM3NzciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiPjA0IC8gMDg8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjU3MCIgZmlsbD0iI2YyZjJmMiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iMSI+UFVGRkVSPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNTcwIiBmaWxsPSIjYzhmZjAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0iZW5kIj5OTyBOT1JNQUw8L3RleHQ+PC9zdmc+', badge: 'NEW', desc: 'Пуховик с коэффициентом наполнения 700FP. Водоотталкивающая ткань, двусторонняя молния, внутренний карман для сигнала. Тираж: 150 шт.' },
+  { id: 5, name: 'CAP «FREQUENCY»',       code: 'CAP / 005',    price: 3400,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMjUgMjg1IFExNDUgMTQ1IDI2MCAxNDUgUTM1NSAxNDUgMzc1IDI3MCBRMjkwIDI0NSAyMTUgMjcwIFExNjUgMjg1IDEyNSAyODVaIi8+PHBhdGggZD0iTTEyNSAyODUgUTIzMCAyNTAgMzc1IDI3MCBRMzU1IDMzMCAyMzAgMzMwIFExNTAgMzMwIDEyNSAyODVaIiBmaWxsPSIjMTcxYjBhIi8+PHBhdGggZD0iTTI2MCAxNDUgTDI2MCAyNjAiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHRleHQgeD0iMjYwIiB5PSIyNDUiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjkwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+K1Y8L3RleHQ+PC9nPjx0ZXh0IHg9IjI0IiB5PSI0MiIgZmlsbD0iI2M4ZmYwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgbGV0dGVyLXNwYWNpbmc9IjMiPitWSUJFIC8gRFJPUCAwMDE8L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI0MiIgZmlsbD0iIzc3NyIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCI+MDUgLyAwODwvdGV4dD48dGV4dCB4PSIyNCIgeT0iNTcwIiBmaWxsPSIjZjJmMmYyIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSIxIj5DQVA8L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI1NzAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiPk5PIE5PUk1BTDwvdGV4dD48L3N2Zz4=', badge: '',    desc: 'Шестипанельная кепка с вышивкой. Плотный хлопок, металлическая пряжка, пре-кризованный козырёк. Размер регулируется. Тираж: 300 шт.' },
+  { id: 6, name: 'CREWNECK «NULL»',       code: 'CREW / 006',   price: 7400,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNzUgMTU1IEwyMjAgMTIwIEwyODAgMTIwIEwzMjUgMTU1IEwzODUgMjEwIEwzNDUgMjU1IEwzMTUgMjI1IEwzMTUgNDU1IEwxODUgNDU1IEwxODUgMjI1IEwxNTUgMjU1IEwxMTUgMjEwWiIvPjxwYXRoIGQ9Ik0yMjAgMTIwIFEyNTAgMTg1IDI4MCAxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTE4NSA0MDUgTDMxNSA0MDUiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTIwNSAyNTAgTDI5NSAyNTAiIHN0cm9rZT0iIzIwMjQwZSIgc3Ryb2tlLXdpZHRoPSIxMCIvPjwvZz48dGV4dCB4PSIyNCIgeT0iNDIiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGxldHRlci1zcGFjaW5nPSIzIj4rVklCRSAvIERST1AgMDAxPC90ZXh0Pjx0ZXh0IHg9IjQ3NiIgeT0iNDIiIGZpbGw9IiM3NzciIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJlbmQiPjA2IC8gMDg8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjU3MCIgZmlsbD0iI2YyZjJmMiIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iMSI+Q1JFV05FQ0s8L3RleHQ+PHRleHQgeD0iNDc2IiB5PSI1NzAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJlbmQiPk5PIE5PUk1BTDwvdGV4dD48L3N2Zz4=', badge: '',    desc: 'Свитшот с круглым вырезом, футер 380 г/м². Двойной ворот в рубчик, спущенное плечо, тканевые нашивки. Тираж: 300 шт.' },
+  { id: 7, name: 'BAG «PAYLOAD»',         code: 'BAG / 007',    price: 6100,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNDUgMjIwIEwzNTUgMjIwIEwzMzUgNDU1IEwxNjUgNDU1WiIvPjxwYXRoIGQ9Ik0xOTUgMjIwIFExOTAgOTUgMjUwIDk1IFEzMTAgOTUgMzA1IDIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjE4Ii8+PHBhdGggZD0iTTE3NSAyODUgTDMyNSAyODUiIHN0cm9rZT0iI2M4ZmYwMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHRleHQgeD0iMjUwIiB5PSIzNjAiIGZpbGw9IiNjOGZmMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjkwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UEFZTE9BRDwvdGV4dD48L2c+PHRleHQgeD0iMjQiIHk9IjQyIiBmaWxsPSIjYzhmZjAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBsZXR0ZXItc3BhY2luZz0iMyI+K1ZJQkUgLyBEUk9QIDAwMTwvdGV4dD48dGV4dCB4PSI0NzYiIHk9IjQyIiBmaWxsPSIjNzc3IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIj4wNyAvIDA4PC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI1NzAiIGZpbGw9IiNmMmYyZjIiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiPkJBRzwvdGV4dD48dGV4dCB4PSI0NzYiIHk9IjU3MCIgZmlsbD0iI2M4ZmYwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCI+Tk8gTk9STUFMPC90ZXh0Pjwvc3ZnPg==', badge: '',    desc: 'Сумка-тоут из кордуры 1000D. Вместит ноутбук 16", термос и всё, что не взял «нормальный» гардероб. Водонепроницаемая молния. Тираж: 300 шт.' },
+  { id: 8, name: 'SHORTS «BYPASS»',       code: 'SHORTS / 008', price: 5600,  img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxNzFhMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDUiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4ZmYwMCIgc3RvcC1vcGFjaXR5PSIuMTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOGZmMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2hhZG93Ij48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIyODUiIHI9IjIyMCIgZmlsbD0idXJsKCNnbG93KSIvPjxwYXRoIGQ9Ik0wIDEwMEg1MDBNMCAyMDBINTAwTTAgMzAwSDUwME0wIDQwMEg1MDBNMCA1MDBINTAwTTEwMCAwVjYwME0yMDAgMFY2MDBNMzAwIDBWNjAwTTQwMCAwVjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjA0NSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSI0NzAiIHJ4PSIxNTAiIHJ5PSIyNCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+PGcgZmlsbD0iIzExMTMwYyIgc3Ryb2tlPSIjYzhmZjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNTUgMTQ1IEwzNDUgMTQ1IEwzNjUgNDMwIEwyNzAgNDMwIEwyNTAgMjkwIEwyMzAgNDMwIEwxMzUgNDMwWiIvPjxwYXRoIGQ9Ik0xNTUgMTQ1IEwzNDUgMTQ1IEwzNTAgMTk1IEwxNTAgMTk1WiIgZmlsbD0iI2M4ZmYwMCIvPjxwYXRoIGQ9Ik0yNTAgMTk1IEwyNTAgMjkwIiBzdHJva2U9IiNjOGZmMDAiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xNTAgMjg1IEwyMzUgMjg1IE0yNjUgMjg1IEwzNTAgMjg1IiBzdHJva2U9IiMxNzFiMGEiIHN0cm9rZS13aWR0aD0iMTIiLz48L2c+PHRleHQgeD0iMjQiIHk9IjQyIiBmaWxsPSIjYzhmZjAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBsZXR0ZXItc3BhY2luZz0iMyI+K1ZJQkUgLyBEUk9QIDAwMTwvdGV4dD48dGV4dCB4PSI0NzYiIHk9IjQyIiBmaWxsPSIjNzc3IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0iZW5kIj4wOCAvIDA4PC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI1NzAiIGZpbGw9IiNmMmYyZjIiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiPlNIT1JUUzwvdGV4dD48dGV4dCB4PSI0NzYiIHk9IjU3MCIgZmlsbD0iI2M4ZmYwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9ImVuZCI+Tk8gTk9STUFMPC90ZXh0Pjwvc3ZnPg==', badge: '',    desc: 'Шорты из быстросохнущей ткани с сетчатой подкладкой. Эластичный пояс, потайной карман на молнии. Для города и не только. Тираж: 300 шт.' },
+];
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+const grid = $('#productGrid');
+grid.innerHTML = PRODUCTS.map(p => `
+  <article class="card" data-id="${p.id}" data-cursor>
+    ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+    <div class="card-media"><img src="${p.img}" alt="${p.name}" loading="lazy" draggable="false"></div>
+    <button class="card-add" data-add="${p.id}" aria-label="Быстро добавить в корзину" data-cursor>+</button>
+    <div class="card-info">
+      <div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-code">${p.code}</div>
+      </div>
+      <div class="card-price">${fmt(p.price)}</div>
+    </div>
+  </article>`).join('');
+
+/* ═══════════════ КОРЗИНА ═══════════════ */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('vibe_cart')) || []; } catch (e) { cart = []; }
+
+const cartCount   = $('#cartCount');
+const drawer      = $('#cartDrawer');
+const drawerItems = $('#drawerItems');
+const drawerTotal = $('#drawerTotal');
+const drawerCount = $('#drawerCount');
+const backdrop    = $('#drawerBackdrop');
+const checkoutBtn = $('#checkoutBtn');
+
+function saveCart() { localStorage.setItem('vibe_cart', JSON.stringify(cart)); }
+
+function cartQty() { return cart.reduce((s, i) => s + i.qty, 0); }
+function cartSum() { return cart.reduce((s, i) => s + i.qty * i.price, 0); }
+
+function renderCart() {
+  cartCount.textContent = cartQty();
+  drawerCount.textContent = '(' + cartQty() + ')';
+  drawerTotal.textContent = fmt(cartSum());
+  checkoutBtn.disabled = cart.length === 0;
+
+  if (!cart.length) {
+    drawerItems.innerHTML = '<p class="drawer-empty">КОРЗИНА ПУСТА.<br>ЭТО НЕ НОРМАЛЬНО.</p>';
+    return;
+  }
+  drawerItems.innerHTML = cart.map((i, idx) => `
+    <div class="cart-item">
+      <img src="${i.img}" alt="${i.name}">
+      <div>
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-meta">РАЗМЕР: ${i.size} × ${i.qty}</div>
+      </div>
+      <div class="ci-right">
+        <span class="ci-price">${fmt(i.price * i.qty)}</span>
+        <button class="ci-remove" data-remove="${idx}">УДАЛИТЬ</button>
+      </div>
+    </div>`).join('');
+}
+
+function addToCart(p, size) {
+  const found = cart.find(i => i.id === p.id && i.size === size);
+  if (found) found.qty++;
+  else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size, qty: 1 });
+  saveCart(); renderCart();
+  toast('ДОБАВЛЕНО: ' + p.name + ' / ' + size);
+}
+
+drawerItems.addEventListener('click', e => {
+  const btn = e.target.closest('[data-remove]');
+  if (!btn) return;
+  cart.splice(Number(btn.dataset.remove), 1);
+  saveCart(); renderCart();
+});
+
+function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+$('#cartBtn').addEventListener('click', openDrawer);
+$('#drawerClose').addEventListener('click', closeDrawer);
+backdrop.addEventListener('click', closeDrawer);
+
+checkoutBtn.addEventListener('click', () => {
+  if (!cart.length) return;
+  cart = []; saveCart(); renderCart(); closeDrawer();
+  toast('ДЕМО-РЕЖИМ: ЗАКАЗ ОФОРМЛЕН. СИГНАЛ ПРИНЯТ.');
+});
+
+/* ═══════════════ МОДАЛКА ТОВАРА ═══════════════ */
+const modal = $('#productModal');
+let modalSize = 'M';
+
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  $('#mImg').src = p.img;
+  $('#mImg').alt = p.name;
+  $('#mCode').textContent = p.code + (p.badge ? ' / ' + p.badge : '');
+  $('#mName').textContent = p.name;
+  $('#mDesc').textContent = p.desc;
+  $('#mPrice').textContent = fmt(p.price);
+  modalSize = 'M';
+  $('#mSizes').innerHTML = SIZES.map(s =>
+    `<button class="size-btn${s === 'M' ? ' active' : ''}" data-size="${s}" data-cursor>${s}</button>`).join('');
+  $('#mAdd').dataset.id = p.id;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+grid.addEventListener('click', e => {
+  const quick = e.target.closest('[data-add]');
+  if (quick) {
+    e.stopPropagation();
+    const p = PRODUCTS.find(x => x.id === Number(quick.dataset.add));
+    if (p) addToCart(p, 'M');
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) openModal(Number(card.dataset.id));
+});
+
+$('#mSizes').addEventListener('click', e => {
+  const btn = e.target.closest('[data-size]');
+  if (!btn) return;
+  modalSize = btn.dataset.size;
+  $$('#mSizes .size-btn').forEach(b => b.classList.toggle('active', b === btn));
+});
+$('#mAdd').addEventListener('click', () => {
+  const p = PRODUCTS.find(x => x.id === Number($('#mAdd').dataset.id));
+  if (p) { addToCart(p, modalSize); closeModal(); }
+});
+$$('[data-close-modal]').forEach(el => el.addEventListener('click', closeModal));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDrawer(); }
+});
+
+/* ═══════════════ TOAST / ПРОЧЕЕ ═══════════════ */
+const toastEl = $('#toast');
+let toastTimer = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+$('#newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  e.target.reset();
+  toast('СИГНАЛ ПОЛУЧЕН. DROP 002 — СКОРО.');
+});
+
+/* плавные якоря */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: 'smooth' });
+}));
+
+/* кастомный курсор (только точные указатели) */
+const cursor = $('#cursor');
+if (window.matchMedia('(pointer:fine)').matches) {
+  let mx = -100, my = -100, cx = -100, cy = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function loop() {
+    cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
+    cursor.style.transform = 'translate(' + (cx - 7) + 'px,' + (cy - 7) + 'px)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', e => {
+    cursor.classList.toggle('hovered', !!e.target.closest('[data-cursor],a,button'));
+  });
+}
+
+renderCart();
+
+</script>
+</body>
+</html>
